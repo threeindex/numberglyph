@@ -1,0 +1,67 @@
+/**
+ * The payoff: the orb focuses, then the number appears. If the player slipped (or lied)
+ * once, Numberglyph says it saw through it.
+ * Layer: features/game.
+ */
+import { useEffect, useState } from 'react'
+import { REVEAL_COPY } from '@/constants/copy.js'
+import { TIMING_MS } from '@/constants/game.js'
+import { Badge, Button } from '@/components/ui/index.js'
+import { useReducedMotion } from '@/hooks/index.js'
+import MindOrb from './MindOrb.jsx'
+
+/**
+ * @param {Object} props
+ * @param {number} props.number
+ * @param {boolean} props.sensedSlip
+ * @param {() => void} props.onPlayAgain
+ * @param {(isRevealed: boolean) => void} props.onRevealChange Lets the stage start confetti.
+ */
+export default function RevealPanel({ number, sensedSlip, onPlayAgain, onRevealChange }) {
+  const prefersReducedMotion = useReducedMotion()
+  const [isRevealed, setIsRevealed] = useState(prefersReducedMotion)
+
+  useEffect(() => {
+    if (isRevealed) return undefined
+    const timerId = setTimeout(() => setIsRevealed(true), TIMING_MS.REVEAL_SUSPENSE)
+    return () => clearTimeout(timerId)
+  }, [isRevealed])
+
+  useEffect(() => {
+    onRevealChange(isRevealed)
+  }, [isRevealed, onRevealChange])
+
+  if (!isRevealed) {
+    return (
+      <div aria-live="polite" className="flex flex-col items-center gap-6">
+        <MindOrb confidence={1} size="lg" showMood={false} />
+        <Badge tone="volt" as="p">
+          {REVEAL_COPY.FOCUSING}
+        </Badge>
+      </div>
+    )
+  }
+
+  return (
+    <div
+      aria-live="polite"
+      className="mx-auto flex max-w-xl flex-col items-center gap-[clamp(0.75rem,3dvh,2rem)] text-center"
+    >
+      <Badge tone="volt" shape="chip" as="p">
+        {REVEAL_COPY.EYEBROW}
+      </Badge>
+      <p className="font-display text-[clamp(5rem,22dvh,13rem)] leading-none font-extrabold text-volt tabular-nums [text-shadow:0_0_60px_rgb(212_255_58/0.45)] motion-safe:animate-pop-in">
+        {number}
+      </p>
+      <p className="text-lg text-field motion-safe:animate-fade-in">
+        {sensedSlip ? REVEAL_COPY.SLIP : REVEAL_COPY.HONEST}
+      </p>
+      <div className="flex flex-col items-center gap-2">
+        <Button size="lg" onClick={onPlayAgain}>
+          {REVEAL_COPY.PLAY_AGAIN}
+        </Button>
+        <Badge className="hidden md:inline-flex">{REVEAL_COPY.KEYBOARD_HINT}</Badge>
+      </div>
+    </div>
+  )
+}

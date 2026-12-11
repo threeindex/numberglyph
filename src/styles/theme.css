@@ -1,0 +1,195 @@
+/*
+ * Tailwind v4 configuration, the only stylesheet in the app.
+ * It declares design tokens and keyframes, which Tailwind turns into utilities
+ * (bg-volt, font-display, animate-pulse-ring, ...). Components never get custom
+ * classes; all styling happens through utility classes in markup.
+ */
+@import 'tailwindcss';
+
+@theme {
+  /* Base palette */
+  --color-field: #eef1f4;
+  --color-field-dim: #e3e7ec;
+  --color-ink: #12151a;
+  --color-ink-soft: #1c2129;
+  --color-ink-raised: #232933;
+  --color-muted: #8a94a3;
+  --color-line: #c5ccd6;
+  --color-teal: #0f9e8a;
+  --color-coral: #e85d4c;
+
+  /* Energy accents; violet is lightened so ink text on it stays above WCAG AA */
+  --color-volt: #d4ff3a;
+  --color-violet: #9b82ff;
+  --color-sky: #4fc3f7;
+
+  --font-sans: 'Outfit Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Syne Variable', 'Outfit Variable', ui-sans-serif, sans-serif;
+
+  --animate-pulse-ring: pulse-ring 1.6s ease-out infinite;
+  --animate-slide-in-right: slide-in-right 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-slide-in-left: slide-in-left 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-pop-in: pop-in 520ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  --animate-cell-in: cell-in 320ms cubic-bezier(0.2, 1.2, 0.4, 1) both;
+  --animate-fade-in: fade-in 400ms ease-out both;
+  --animate-shake: shake 480ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  --animate-orbit: orbit 1.2s linear infinite;
+  --animate-orbit-reverse: orbit 1.8s linear infinite reverse;
+  --animate-confetti-fall: confetti-fall 2.4s cubic-bezier(0.25, 0.6, 0.4, 1) both;
+  --animate-drift: drift 18s ease-in-out infinite alternate;
+  --animate-bob: bob 1.8s ease-in-out infinite;
+  --animate-calibrate: calibrate 1.2s cubic-bezier(0.4, 0, 0.2, 1) both;
+  --animate-breathe: breathe 3.2s ease-in-out infinite;
+  --animate-sway: sway 9s ease-in-out infinite alternate;
+
+  @keyframes sway {
+    from {
+      transform: rotate(-3deg);
+    }
+    to {
+      transform: rotate(3deg);
+    }
+  }
+
+  @keyframes calibrate {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes breathe {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 0.55;
+    }
+    50% {
+      transform: scale(1.12);
+      opacity: 1;
+    }
+  }
+
+  @keyframes pulse-ring {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-volt) 70%, transparent);
+    }
+    100% {
+      box-shadow: 0 0 0 14px transparent;
+    }
+  }
+
+  @keyframes slide-in-right {
+    from {
+      opacity: 0;
+      transform: translateX(48px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slide-in-left {
+    from {
+      opacity: 0;
+      transform: translateX(-48px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes pop-in {
+    0% {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+    70% {
+      opacity: 1;
+      transform: scale(1.08);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes cell-in {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes shake {
+    10%,
+    90% {
+      transform: translateX(-2px);
+    }
+    20%,
+    80% {
+      transform: translateX(4px);
+    }
+    30%,
+    50%,
+    70% {
+      transform: translateX(-8px);
+    }
+    40%,
+    60% {
+      transform: translateX(8px);
+    }
+  }
+
+  @keyframes orbit {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes confetti-fall {
+    0% {
+      opacity: 1;
+      transform: translateY(-10vh) rotate(0deg);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(100vh) rotate(720deg);
+    }
+  }
+
+  @keyframes drift {
+    from {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    to {
+      transform: translate3d(8vw, 6vh, 0) scale(1.15);
+    }
+  }
+
+  @keyframes bob {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(6px);
+    }
+  }
+}
